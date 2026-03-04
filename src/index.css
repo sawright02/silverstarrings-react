@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    @apply bg-cream text-bark font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-olive text-cream;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-olive ring-offset-2;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar        { width: 6px; }
+  ::-webkit-scrollbar-track  { background: #F9F5EC; }
+  ::-webkit-scrollbar-thumb  { background: #8B9A2A; border-radius: 3px; }
+}
+
+/* ─── Scroll-triggered animation base ──────────────────────────────── */
+@layer utilities {
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .animate-on-scroll.fade-left {
+    transform: translateX(-28px);
+  }
+  .animate-on-scroll.fade-right {
+    transform: translateX(28px);
+  }
+  .animate-on-scroll.scale {
+    transform: scale(0.9);
+  }
+  .animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Stagger delays */
+  .delay-100  { transition-delay: 100ms; }
+  .delay-200  { transition-delay: 200ms; }
+  .delay-300  { transition-delay: 300ms; }
+  .delay-400  { transition-delay: 400ms; }
+  .delay-500  { transition-delay: 500ms; }
+  .delay-600  { transition-delay: 600ms; }
+  .delay-700  { transition-delay: 700ms; }
+  .delay-800  { transition-delay: 800ms; }
+
+  /* Shimmer text */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      #8B9A2A 0%,
+      #C4A35A 40%,
+      #8B9A2A 60%,
+      #A8B83E 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-shimmer-animate {
+    animation: shimmer 4s linear infinite;
+  }
+}
+
+/* ─── Marquee ───────────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
